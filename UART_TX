@@ -1,13 +1,13 @@
-module uart_tx (
-  parameter CLKS_PER_BIT = 434; //clk_freq / baud which would be 50mhz / 115200 = roughly 434
-  parameter DATA_BITS = 8; //bit width
+module uart_tx #(
+  parameter CLKS_PER_BIT = 434, //clk_freq / baud which would be 50mhz / 115200 = roughly 434
+  parameter DATA_BITS = 8 //bit width
 )(
   input wire clk, // the system clock
   input wire rst, // reset, which when high, resets everything back to a start state
   input wire start, //pulses high for 1 clock cycle as a way to say to send the byte at this moment
   input wire [DATA_BITS-1:0] data, //our byte we are sending
-  input reg tx,
-  input wire busy //this is high whle the byte is being sent so that the uart wont start while another is actively going.
+  output reg tx,
+  output wire busy //this is high whle the byte is being sent so that the uart wont start while another is actively going.
   
 );
   
@@ -78,7 +78,7 @@ module uart_tx (
         
         DATA: begin
           
-          if (clk_cnt == CLKS_PER_BITS-1) begin 
+          if (clk_cnt == CLKS_PER_BIT-1) begin 
             
             clk_cnt <= 0;
             
@@ -91,7 +91,7 @@ module uart_tx (
               // if theres more bits to go then we can put the next one on the wire
               tx <= shreg[0];
               shreg <= shreg >> 1;
-              bit_idk <= bit_idx + 1;
+              bit_idx <= bit_idx + 1;
               
             end
             
@@ -113,6 +113,10 @@ module uart_tx (
           end else begin
             
             clk_cnt <= clk_cnt + 1;
+            
+          end
+          
+        end
         
       endcase
             
@@ -121,5 +125,3 @@ module uart_tx (
   end
         
 endmodule
-        
-          
