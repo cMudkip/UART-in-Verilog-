@@ -86,7 +86,7 @@ module uart_rx #(
           
           //wait until halfway through the start bit start begin
           
-          if (clk_cnt == (CLKS_PER_BIT-1)/2 begin
+          if (clk_cnt == (CLKS_PER_BIT-1)/2) begin
             
             if (rx_s == 1'b0) begin
               clk_cnt <= 0;
@@ -140,7 +140,7 @@ module uart_rx #(
             clk_cnt <= 0;
             data <= shreg; //give the completed byte out
             valid <= 1'b1; // one clock pulse to notify the bit is finished and ready
-            frame_err <+ ~rx_s; // the stop bit should be 1 so this will flag errors
+            frame_err <= ~rx_s; // the stop bit should be 1 so this will flag errors
             state <= IDLE; // back to waiting for another; the line stays high for a bit longer so this doesnt retrigger
             
           end else begin
@@ -160,3 +160,4 @@ module uart_rx #(
 endmodule
               
       
+  
